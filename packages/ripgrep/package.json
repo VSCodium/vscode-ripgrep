@@ -1,6 +1,6 @@
 {
-  "name": "@vscode/ripgrep",
-  "version": "1.18.0",
+  "name": "@vscodium/ripgrep",
+  "version": "1.18.0--268552",
   "description": "A module for using ripgrep in a Node project",
   "type": "module",
   "main": "./lib/index.js",
@@ -18,22 +18,22 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/microsoft/vscode-ripgrep"
+    "url": "https://github.com/VSCodium/vscode-ripgrep"
   },
   "author": "Rob Lourens",
   "license": "MIT",
   "optionalDependencies": {
-    "@vscode/ripgrep-darwin-x64": "1.18.0",
-    "@vscode/ripgrep-darwin-arm64": "1.18.0",
-    "@vscode/ripgrep-win32-x64": "1.18.0",
-    "@vscode/ripgrep-win32-arm64": "1.18.0",
-    "@vscode/ripgrep-win32-ia32": "1.18.0",
-    "@vscode/ripgrep-linux-x64": "1.18.0",
-    "@vscode/ripgrep-linux-arm64": "1.18.0",
-    "@vscode/ripgrep-linux-arm": "1.18.0",
-    "@vscode/ripgrep-linux-ppc64": "1.18.0",
-    "@vscode/ripgrep-linux-riscv64": "1.18.0",
-    "@vscode/ripgrep-linux-s390x": "1.18.0",
-    "@vscode/ripgrep-linux-ia32": "1.18.0"
+    "@vscodium/ripgrep-darwin-x64": "1.18.0--268552",
+    "@vscodium/ripgrep-darwin-arm64": "1.18.0--268552",
+    "@vscodium/ripgrep-win32-x64": "1.18.0--268552",
+    "@vscodium/ripgrep-win32-arm64": "1.18.0--268552",
+    "@vscodium/ripgrep-win32-ia32": "1.18.0--268552",
+    "@vscodium/ripgrep-linux-x64": "1.18.0--268552",
+    "@vscodium/ripgrep-linux-arm64": "1.18.0--268552",
+    "@vscodium/ripgrep-linux-arm": "1.18.0--268552",
+    "@vscodium/ripgrep-linux-ppc64": "1.18.0--268552",
+    "@vscodium/ripgrep-linux-riscv64": "1.18.0--268552",
+    "@vscodium/ripgrep-linux-s390x": "1.18.0--268552",
+    "@vscodium/ripgrep-linux-ia32": "1.18.0--268552"
   }
 }

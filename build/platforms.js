@@ -29,7 +29,7 @@ const platforms = [
 
 /** @param {{ os: string; cpu: string }} p */
 function packageNameFor(p) {
-    return `@vscode/ripgrep-${p.os}-${p.cpu}`;
+    return `@vscodium/ripgrep-${p.os}-${p.cpu}`;
 }
 
 /** @param {{ os: string }} p */

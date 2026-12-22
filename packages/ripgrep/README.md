@@ -4,7 +4,7 @@ This is an npm module for using [ripgrep](https://github.com/BurntSushi/ripgrep)
 
 ## How it works
 
-- Ripgrep is built in [microsoft/ripgrep-prebuilt](https://github.com/microsoft/ripgrep-prebuilt) and published as release assets for each tag.
+- Ripgrep is built in [VSCodium/ripgrep-prebuilt](https://github.com/VSCodium/ripgrep-prebuilt) and published as release assets for each tag.
 - At publish time, the binaries for every supported platform are downloaded by `build/prepare-binaries.js`, verified against `binaries.lock.json` (SHA256), and placed under `bin/<target>/rg[.exe]`. They ship inside the npm tarball.
 - At runtime, `lib/index.js` resolves `rgPath` from `process.platform`/`process.arch` to the correct `bin/<target>/<binary>`.
 - There is no `postinstall` step and no runtime network access.
@@ -12,7 +12,7 @@ This is an npm module for using [ripgrep](https://github.com/BurntSushi/ripgrep)
 ### Usage example
 
 ```js
-const { rgPath } = require('@vscode/ripgrep');
+const { rgPath } = require('@vscodium/ripgrep');
 
 // child_process.spawn(rgPath, ...)
 ```

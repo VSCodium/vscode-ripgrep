@@ -2,8 +2,8 @@
 
 This monorepo publishes 13 packages in lockstep:
 
-- `@vscode/ripgrep` — the JS wrapper (in [packages/ripgrep/](packages/ripgrep/))
-- `@vscode/ripgrep-<os>-<cpu>` — 12 per-platform binary packages (in [packages/](packages/))
+- `@vscodium/ripgrep` — the JS wrapper (in [packages/ripgrep/](packages/ripgrep/))
+- `@vscodium/ripgrep-<os>-<cpu>` — 12 per-platform binary packages (in [packages/](packages/))
 
 All packages share the same version, taken from the root [package.json](package.json).
 
@@ -11,7 +11,7 @@ All packages share the same version, taken from the root [package.json](package.
 
 Use this when you only want to ship a new wrapper revision (e.g. README fix, code change in [packages/ripgrep/lib/index.js](packages/ripgrep/lib/index.js)).
 
-1. Edit `version` in the root [package.json](package.json), e.g. `1.18.0` → `1.18.1`.
+1. Edit `version` in the root [package.json](package.json), e.g. `1.18.0--268552` → `1.18.1`.
 2. Run:
    ```sh
    npm run sync-packages
@@ -22,7 +22,7 @@ Use this when you only want to ship a new wrapper revision (e.g. README fix, cod
 
 ## Bumping the ripgrep binary version
 
-Use this when upgrading to a new upstream [ripgrep-prebuilt](https://github.com/microsoft/ripgrep-prebuilt) release.
+Use this when upgrading to a new upstream [ripgrep-prebuilt](https://github.com/VSCodium/ripgrep-prebuilt) release.
 
 1. Edit [build/platforms.js](build/platforms.js):
    - Update `VERSION` (and/or `MULTI_ARCH_VERSION` if applicable).
@@ -71,7 +71,7 @@ node build/prepare-binaries.js --target x86_64-pc-windows-msvc
 # for non-host platforms in workspace mode (this is harmless).
 npm install --force
 
-node -e "import('@vscode/ripgrep').then(m => console.log(m.rgPath))"
+node -e "import('@vscodium/ripgrep').then(m => console.log(m.rgPath))"
 ```
 
 The printed path should be inside `packages/ripgrep-<your-os>-<your-cpu>/bin/`.

@@ -1,11 +1,11 @@
 {
   "name": "vscode-ripgrep-monorepo",
-  "version": "1.18.0",
+  "version": "1.18.0--268552",
   "private": true,
-  "description": "Monorepo for @vscode/ripgrep and its per-platform binary packages.",
+  "description": "Monorepo for @vscodium/ripgrep and its per-platform binary packages.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/microsoft/vscode-ripgrep"
+    "url": "https://github.com/VSCodium/vscode-ripgrep"
   },
   "license": "MIT",
   "workspaces": [
@@ -17,7 +17,7 @@
     "update-lock": "node ./build/prepare-binaries.js --update-lock"
   },
   "devDependencies": {
-    "@types/node": "^20.8.4"
+    "@types/node": "20.14.8"
   }
 }
 

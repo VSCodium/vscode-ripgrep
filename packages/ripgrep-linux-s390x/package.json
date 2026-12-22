@@ -1,10 +1,10 @@
 {
-  "name": "@vscode/ripgrep-linux-s390x",
-  "version": "1.18.0",
-  "description": "ripgrep binary for linux-s390x. Used by @vscode/ripgrep.",
+  "name": "@vscodium/ripgrep-linux-s390x",
+  "version": "1.18.0--268552",
+  "description": "ripgrep binary for linux-s390x. Used by @vscodium/ripgrep.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/microsoft/vscode-ripgrep"
+    "url": "https://github.com/VSCodium/vscode-ripgrep"
   },
   "license": "MIT",
   "os": [

@@ -16,7 +16,7 @@ resources:
 
 parameters:
   - name: publishPackage
-    displayName: 🚀 Publish @vscode/ripgrep + per-platform packages
+    displayName: 🚀 Publish @vscodium/ripgrep + per-platform packages
     type: boolean
     default: false
 

@@ -44,16 +44,16 @@ function syncPlatformPackages() {
     let changed = 0;
     for (const p of platforms) {
         const name = packageNameFor(p);
-        const shortName = name.replace('@vscode/', '');
+        const shortName = name.replace('@vscodium/', '');
         const pkgDir = path.join(PACKAGES_DIR, shortName);
 
         const pkgJson = {
             name,
             version: VERSION,
-            description: `ripgrep binary for ${p.os}-${p.cpu}. Used by @vscode/ripgrep.`,
+            description: `ripgrep binary for ${p.os}-${p.cpu}. Used by @vscodium/ripgrep.`,
             repository: {
                 type: 'git',
-                url: 'https://github.com/microsoft/vscode-ripgrep',
+                url: 'https://github.com/VSCodium/vscode-ripgrep',
             },
             license: 'MIT',
             os: [p.os],
@@ -64,7 +64,7 @@ function syncPlatformPackages() {
         if (writeIfChanged(path.join(pkgDir, 'package.json'), json)) changed++;
 
         const readme = `# ${name}\n\nRipgrep binary for \`${p.os}-${p.cpu}\` (${p.target}).\n\n` +
-            `This package is an internal dependency of [\`@vscode/ripgrep\`](https://www.npmjs.com/package/@vscode/ripgrep) ` +
+            `This package is an internal dependency of [\`@vscodium/ripgrep\`](https://www.npmjs.com/package/@vscodium/ripgrep) ` +
             `and should not be installed directly.\n`;
         if (writeIfChanged(path.join(pkgDir, 'README.md'), readme)) changed++;
         if (writeIfChanged(path.join(pkgDir, 'LICENSE'), LICENSE)) changed++;
@@ -89,7 +89,7 @@ function syncWrapperPackage() {
 function syncUniversalPackage() {
     const pkgDir = path.join(PACKAGES_DIR, 'ripgrep-universal');
     const pkgJson = {
-        name: '@vscode/ripgrep-universal',
+        name: '@vscodium/ripgrep-universal',
         version: VERSION,
         description: 'A single npm package containing ripgrep binaries for every supported platform.',
         type: 'module',
@@ -104,24 +104,24 @@ function syncUniversalPackage() {
         files: ['lib/', 'bin/', 'LICENSE', 'README.md'],
         repository: {
             type: 'git',
-            url: 'https://github.com/microsoft/vscode-ripgrep',
+            url: 'https://github.com/VSCodium/vscode-ripgrep',
         },
         license: 'MIT',
     };
     const json = JSON.stringify(pkgJson, null, 2) + '\n';
 
-    const readme = `# @vscode/ripgrep-universal
+    const readme = `# @vscodium/ripgrep-universal
 
 A single npm package bundling [ripgrep](https://github.com/BurntSushi/ripgrep) binaries for **every supported platform**.
 
-Use this package instead of [\`@vscode/ripgrep\`](https://www.npmjs.com/package/@vscode/ripgrep) when you need every platform's binary available from a single install — for example, when repackaging a Node application into cross-platform artifacts (VSIX, archives, installers) from one build host.
+Use this package instead of [\`@vscodium/ripgrep\`](https://www.npmjs.com/package/@vscodium/ripgrep) when you need every platform's binary available from a single install — for example, when repackaging a Node application into cross-platform artifacts (VSIX, archives, installers) from one build host.
 
-The tarball is large (~60 MB) because it ships ${platforms.length} binaries. For normal application use, prefer \`@vscode/ripgrep\`, which installs only the binary for the current platform via \`optionalDependencies\`.
+The tarball is large (~60 MB) because it ships ${platforms.length} binaries. For normal application use, prefer \`@vscodium/ripgrep\`, which installs only the binary for the current platform via \`optionalDependencies\`.
 
 ## Usage
 
 \`\`\`js
-import { rgPath, binPathFor } from '@vscode/ripgrep-universal';
+import { rgPath, binPathFor } from '@vscodium/ripgrep-universal';
 
 // Path to the binary for the current platform/arch.
 console.log(rgPath);

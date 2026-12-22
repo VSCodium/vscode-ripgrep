@@ -23,7 +23,7 @@ const crypto = require('crypto');
 const { execSync } = require('child_process');
 const { platforms, packageNameFor, binaryNameFor } = require('./platforms');
 
-const REPO = 'microsoft/ripgrep-prebuilt';
+const REPO = 'VSCodium/ripgrep-prebuilt';
 const ROOT = path.join(__dirname, '..');
 const PACKAGES_DIR = path.join(ROOT, 'packages');
 const LOCK_PATH = path.join(ROOT, 'binaries.lock.json');
@@ -118,7 +118,7 @@ async function main() {
         const ext = isWindows ? '.zip' : '.tar.gz';
         const assetName = `ripgrep-${platform.version}-${platform.target}${ext}`;
         const binaryName = binaryNameFor(platform);
-        const pkgShortName = packageNameFor(platform).replace('@vscode/', '');
+        const pkgShortName = packageNameFor(platform).replace('@vscodium/', '');
         const binDir = path.join(PACKAGES_DIR, pkgShortName, 'bin');
         const binaryPath = path.join(binDir, binaryName);
         const universalBinDir = path.join(PACKAGES_DIR, 'ripgrep-universal', 'bin', `${platform.os}-${platform.cpu}`);

@@ -4,7 +4,7 @@ const require = createRequire(import.meta.url);
 
 const arch = process.env.npm_config_arch || process.arch;
 const binaryName = process.platform === 'win32' ? 'rg.exe' : 'rg';
-const platformPkg = `@vscode/ripgrep-${process.platform}-${arch}`;
+const platformPkg = `@vscodium/ripgrep-${process.platform}-${arch}`;
 
 let resolved;
 try {
