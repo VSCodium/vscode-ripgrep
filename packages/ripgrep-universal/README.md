@@ -4,7 +4,7 @@ A single npm package bundling [ripgrep](https://github.com/BurntSushi/ripgrep) b
 
 Use this package instead of [`@vscodium/ripgrep`](https://www.npmjs.com/package/@vscodium/ripgrep) when you need every platform's binary available from a single install — for example, when repackaging a Node application into cross-platform artifacts (VSIX, archives, installers) from one build host.
 
-The tarball is large (~60 MB) because it ships 12 binaries. For normal application use, prefer `@vscodium/ripgrep`, which installs only the binary for the current platform via `optionalDependencies`.
+The tarball is large (~60 MB) because it ships 13 binaries. For normal application use, prefer `@vscodium/ripgrep`, which installs only the binary for the current platform via `optionalDependencies`.
 
 ## Usage
 

@@ -23,7 +23,6 @@ const crypto = require('crypto');
 const { execSync } = require('child_process');
 const { platforms, packageNameFor, binaryNameFor } = require('./platforms');
 
-const REPO = 'VSCodium/ripgrep-prebuilt';
 const ROOT = path.join(__dirname, '..');
 const PACKAGES_DIR = path.join(ROOT, 'packages');
 const LOCK_PATH = path.join(ROOT, 'binaries.lock.json');
@@ -116,8 +115,8 @@ async function main() {
     for (const platform of selected) {
         const isWindows = platform.os === 'win32';
         const ext = isWindows ? '.zip' : '.tar.gz';
-        const assetName = `ripgrep-${platform.version}-${platform.target}${ext}`;
         const binaryName = binaryNameFor(platform);
+        const assetName = platform.assetType === 'archive' ? `ripgrep-${platform.version}-${platform.target}${ext}` : binaryName;
         const pkgShortName = packageNameFor(platform).replace('@vscodium/', '');
         const binDir = path.join(PACKAGES_DIR, pkgShortName, 'bin');
         const binaryPath = path.join(binDir, binaryName);
@@ -152,7 +151,7 @@ async function main() {
         fs.mkdirSync(binDir, { recursive: true });
 
         const archive = path.join(binDir, assetName);
-        const url = `https://github.com/${REPO}/releases/download/${platform.version}/${assetName}`;
+        const url = `https://github.com/${platform.repository}/releases/download/${platform.version}/${assetName}`;
         await downloadToFile(url, archive, headers);
 
         const archiveSha = await sha256OfFile(archive);
@@ -178,24 +177,29 @@ async function main() {
             newLock[platform.target] = expected;
         }
 
-        // Windows builds ship as .zip; Linux/macOS as .tar.gz. The host agent
-        // running this script may differ from the target OS (e.g. Linux CI
-        // building the Windows package), so pick the extractor based on the
-        // archive format and the host's available tools:
-        //   - .tar.gz: GNU/bsdtar handle this everywhere -> `tar -xzf`
-        //   - .zip on Windows host: bsdtar ships with Windows -> `tar -xf`
-        //   - .zip on POSIX host: GNU tar can't read zip -> use `unzip`
-        if (isWindows) {
-            if (process.platform === 'win32') {
-                execSync(`tar -xf "${archive}" -C "${binDir}" ${binaryName}`, { stdio: 'inherit' });
+        if(platform.assetType === 'archive') {
+            // Windows builds ship as .zip; Linux/macOS as .tar.gz. The host agent
+            // running this script may differ from the target OS (e.g. Linux CI
+            // building the Windows package), so pick the extractor based on the
+            // archive format and the host's available tools:
+            //   - .tar.gz: GNU/bsdtar handle this everywhere -> `tar -xzf`
+            //   - .zip on Windows host: bsdtar ships with Windows -> `tar -xf`
+            //   - .zip on POSIX host: GNU tar can't read zip -> use `unzip`
+            if (isWindows) {
+                if (process.platform === 'win32') {
+                    execSync(`tar -xf "${archive}" -C "${binDir}" ${binaryName}`, { stdio: 'inherit' });
+                } else {
+                    execSync(`unzip -o -j "${archive}" "${binaryName}" -d "${binDir}"`, { stdio: 'inherit' });
+                }
             } else {
-                execSync(`unzip -o -j "${archive}" "${binaryName}" -d "${binDir}"`, { stdio: 'inherit' });
+                execSync(`tar -xzf "${archive}" -C "${binDir}" ${binaryName}`, { stdio: 'inherit' });
+                fs.chmodSync(binaryPath, 0o755);
             }
+            fs.unlinkSync(archive);
         } else {
-            execSync(`tar -xzf "${archive}" -C "${binDir}" ${binaryName}`, { stdio: 'inherit' });
+            fs.renameSync(archive, path.join(binDir, binaryName));
             fs.chmodSync(binaryPath, 0o755);
         }
-        fs.unlinkSync(archive);
 
         fs.mkdirSync(universalBinDir, { recursive: true });
         fs.copyFileSync(binaryPath, universalBinaryPath);
