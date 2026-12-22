@@ -35,12 +35,12 @@ jobs:
         run: |
           for package_dir in packages/ripgrep-*/; do
             if [ "$(basename "$package_dir")" != "ripgrep-universal" ]; then
-              npm publish --provenance --access=public "$package_dir"
+              npm publish --tag latest --provenance --access=public "$package_dir"
             fi
           done
 
       - name: Publish wrapper package
-        run: npm publish --provenance --access=public packages/ripgrep/
+        run: npm publish --tag latest --provenance --access=public packages/ripgrep/
 
       - name: Publish universal package
-        run: npm publish --provenance --access=public packages/ripgrep-universal/
+        run: npm publish --tag latest --provenance --access=public packages/ripgrep-universal/
