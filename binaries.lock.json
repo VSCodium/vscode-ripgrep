@@ -23,6 +23,10 @@
     "version": "v15.0.1",
     "sha256": "f2eb536f360c0148116fe6d6ba267ad8dcb127fa5a876596838b0d4d19434b86"
   },
+  "loongarch64-unknown-linux-musl": {
+    "version": "14.1.1",
+    "sha256": "6ac5c13619ecaa055c3c011c029ebd069bfa45e4490d66f93f468efb8a9d5afb"
+  },
   "powerpc64le-unknown-linux-gnu": {
     "version": "v13.0.0-4",
     "sha256": "3ddd7c0797c14cefd3ee61f13f15ac219bfecee8e6f6e27fd15c102ef229653a"
