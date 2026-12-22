@@ -14,6 +14,7 @@
   "scripts": {
     "sync-packages": "node ./build/sync-packages.js",
     "prepare-binaries": "node ./build/prepare-binaries.js",
+    "update:ci": "pinact run -min-age 7 -update",
     "update-lock": "node ./build/prepare-binaries.js --update-lock"
   },
   "devDependencies": {

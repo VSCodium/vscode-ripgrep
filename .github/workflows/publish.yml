@@ -1,0 +1,44 @@
+name: publish
+
+on:
+  workflow_dispatch: {}
+  push:
+    tags:
+      - v*
+
+permissions:
+  id-token: write   # NPM
+  contents: write   # Release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Sync package manifests
+        run: node build/sync-packages.js
+
+      - name: Download and verify ripgrep binaries
+        run: node build/prepare-binaries.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish platform packages
+        run: |
+          for package_dir in packages/ripgrep-*/; do
+            if [ "$(basename "$package_dir")" != "ripgrep-universal" ]; then
+              npm publish --provenance --access=public "$package_dir"
+            fi
+          done
+
+      - name: Publish wrapper package
+        run: npm publish --provenance --access=public packages/ripgrep/
+
+      - name: Publish universal package
+        run: npm publish --provenance --access=public packages/ripgrep-universal/
