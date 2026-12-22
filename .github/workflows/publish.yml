@@ -21,6 +21,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+          registry-url: https://registry.npmjs.org
 
       - name: Sync package manifests
         run: node build/sync-packages.js
